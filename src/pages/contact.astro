@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import DemoFormNote from '../components/DemoFormNote.astro';
 import { contact } from '../data/site';
 ---
@@ -19,10 +18,10 @@ import { contact } from '../data/site';
   <section class="section">
     <div class="wrap split split--top">
       <dl class="facts">
-        <div><dt>Call</dt><dd><a href={contact.phoneHref}><Todo id="F2">{contact.phone}</Todo></a></dd></div>
-        <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}><Todo id="F2">{contact.email}</Todo></a></dd></div>
-        <div><dt>Office</dt><dd><Todo id="F2">{contact.street}</Todo><br />{contact.city}</dd></div>
-        <div><dt>Hours</dt><dd><Todo id="F3">{contact.hours}</Todo><br />{contact.appointment}</dd></div>
+        <div><dt>Call</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
+        <div><dt>Email</dt><dd><a href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+        <div><dt>Office</dt><dd>{contact.street}<br />{contact.city}</dd></div>
+        <div><dt>Hours</dt><dd>{contact.hours}<br />{contact.appointment}</dd></div>
         <div><dt>DOR referrals</dt><dd><a href="for-dor-staff.html">Referral information for counselors</a></dd></div>
       </dl>
       <form class="form-card" data-demo-form aria-label="Contact Vantage Point">

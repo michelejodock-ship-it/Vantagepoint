@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import Stats from '../components/Stats.astro';
 import Quote from '../components/Quote.astro';
+import Employers from '../components/Employers.astro';
 
 const sectors = [
   { img: 'happy-office-desk.jpg', alt: 'A woman smiles at her desk beside a keyboard.', w: 934, h: 1400, title: 'Office and administration' },
@@ -13,7 +13,7 @@ const sectors = [
 ---
 <Base
   title="Results: Placements, Wages and Client Ratings | Vantage Point"
-  description="780+ people with disabilities placed in competitive jobs. $22.22 average hourly wage and 9.2/10 client rating in 2025. Testimonials, employers and reports."
+  description="1,000+ people with disabilities placed in competitive jobs. $22.22 average hourly wage and 9.2/10 client rating in 2025. Testimonials, employers and reports."
   current="results"
 >
   <section class="page-hero vp-on-brand">
@@ -27,7 +27,7 @@ const sectors = [
   <section class="section">
     <div class="wrap">
       <Stats eyebrow="2025 outcomes" />
-      <p class="small muted" style="margin-top: var(--space-4)">The three-month figure counts clients placed in 2025 who were still in the same position after 90 days. <Todo id="F15">Add context: the comparison benchmark, or a six- or twelve-month measure</Todo></p>
+      <p class="small muted" style="margin-top: var(--space-4)">The three-month figure counts clients placed in 2025 who were still in the same position after 90 days.</p>
     </div>
   </section>
 
@@ -46,11 +46,7 @@ const sectors = [
         ))}
       </div>
       <h3 style="margin-top: var(--space-12)">Recent employers</h3>
-      <Todo id="P1" block>
-        <ul class="chips" aria-label="Employers (placeholders)">
-          {Array.from({ length: 12 }, (_, i) => <li>Employer name {i + 1}</li>)}
-        </ul>
-      </Todo>
+      <Employers />
     </div>
   </section>
 
@@ -61,10 +57,9 @@ const sectors = [
         <h2>Testimonials</h2>
       </div>
       <div class="grid grid--2">
-        <Quote cite="Client, placed in 2025" todo="P4"><p>“They asked what I wanted to do before they asked what I couldn't do.”</p></Quote>
-        <Quote cite="Client, placed in 2024" todo="P4"><p>“My coach came with me the first two weeks. After that I didn't need her, but I knew I could call.”</p></Quote>
+        <Quote cite="Client, placed in 2025"><p>“They asked what I wanted to do before they asked what I couldn't do.”</p></Quote>
+        <Quote cite="Client, placed in 2024"><p>“My coach came with me the first two weeks. After that I didn't need her, but I knew I could call.”</p></Quote>
       </div>
-      <p class="small muted" style="margin-top: var(--space-4)">Video testimonials will appear here with captions and a text transcript. <Todo id="P4">Nine existing testimonials to migrate</Todo></p>
     </div>
   </section>
 
@@ -73,13 +68,17 @@ const sectors = [
       <div>
         <h2>Reports</h2>
         <ul class="prose">
-          <li><Todo id="P7">2025 annual report (PDF)</Todo></li>
-          <li><Todo id="P7">2024 annual report (PDF)</Todo></li>
+          <li><a href="https://img1.wsimg.com/blobby/go/ebcbcce4-e2d9-409c-b8fa-d4f82aafcabe/downloads/c786896c-a397-4183-a741-a03854059e72/VANTAGE%20POINT%20INC.%20-%20ANNUAL%20IMPACT%20REPORT%20(2).pdf">2024 Annual Impact Report</a> (PDF)</li>
+          <li><a href="https://img1.wsimg.com/blobby/go/ebcbcce4-e2d9-409c-b8fa-d4f82aafcabe/downloads/42a24a29-b06a-4b3e-93b9-75d9edee6111/VANTAGE%20POINT%20INC%202024%20990%20Tax%20Returns.pdf">2024 Form 990</a> (PDF)</li>
+          <li><a href="https://img1.wsimg.com/blobby/go/ebcbcce4-e2d9-409c-b8fa-d4f82aafcabe/downloads/98ddcd5a-05a2-4727-967c-b6bcb0a75c22/501c3%20Non-profit%20tax%20status.pdf">501(c)(3) determination letter</a> (PDF). Federal tax ID 35-2690181.</li>
         </ul>
       </div>
       <div>
         <h2>Recognition</h2>
-        <p><Todo id="P6">Leadership award from 10News San Diego to our founder (date and link to add)</Todo></p>
+        <ul class="prose">
+          <li><strong>Vendor of the Year</strong>, California Department of Rehabilitation</li>
+          <li><strong>10News Leadership Award</strong>, ABC 10News San Diego, to founder and CEO Michele Jodock (May 2022)</li>
+        </ul>
       </div>
     </div>
   </section>

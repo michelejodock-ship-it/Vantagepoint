@@ -1,26 +1,25 @@
-// Contact facts and figures used across the site. Placeholder values are
-// marked in the open items list (F2, F3); change them here once confirmed.
+// Contact facts and figures used across the site, confirmed by Vantage Point
+// on November 23, 2026. Change them here and every page updates.
 
 export const contact = {
-  phone: '(760) 555-0100', // F2 placeholder (555 numbers are reserved for fiction)
-  phoneHref: 'tel:+17605550100',
-  email: 'hello@usevantagepoint.com', // F2 placeholder
-  referralEmail: 'referrals@usevantagepoint.com', // F2 placeholder
-  employerEmail: 'employers@usevantagepoint.com', // F2 placeholder
-  street: '0000 Example Street, Suite 000', // F2 placeholder
-  city: 'Carlsbad, CA 92008',
-  hours: 'Monday to Friday, 9:00 a.m. to 5:00 p.m.', // F3 to confirm
+  phone: '(760) 666-8397',
+  phoneHref: 'tel:+17606668397',
+  email: 'contact@usevantagepoint.com',
+  street: '2011 Palomar Airport Road',
+  city: 'Carlsbad, CA 92011',
+  hours: 'Monday to Friday, 9:00 a.m. to 5:00 p.m.',
   appointment: 'Visits by appointment',
 };
 
-// Homepage figures, from the current site. Each label says what is counted
-// and for which year, per the brand kit.
+// Homepage figures. Each label says what is counted and for which year.
 export const stats = [
-  { num: '780', unit: '+', label: 'People placed in integrated, competitive jobs since 2020' },
+  { num: '1,000', unit: '+', label: 'People placed in integrated, competitive jobs since 2020' },
   { pre: '$', num: '22.22', label: 'Average hourly wage of clients placed in 2025' },
   { num: '9.2', unit: '/10', label: 'Average client rating on the 2025 exit survey' },
   { num: '61', unit: '%', label: 'Clients placed in 2025 still in their job after three months' },
 ];
+
+export const employers = ['Vizient', 'SDMTS', 'UC San Diego Health', 'YMCA', 'LEGOLAND California', 'General Atomics', 'Various retailers'];
 
 export const nav = [
   { href: 'find-a-job.html', label: 'Find a Job', key: 'job' },

@@ -20,8 +20,8 @@ const orgLd = {
   url: 'https://usevantagepoint.com/',
   telephone: contact.phone,
   email: contact.email,
-  address: { '@type': 'PostalAddress', streetAddress: contact.street, addressLocality: 'Carlsbad', addressRegion: 'CA', postalCode: '92008', addressCountry: 'US' },
-  areaServed: 'Southern California',
+  address: { '@type': 'PostalAddress', streetAddress: contact.street, addressLocality: 'Carlsbad', addressRegion: 'CA', postalCode: '92011', addressCountry: 'US' },
+  areaServed: ['San Diego County', 'Southern California', 'California'],
   nonprofitStatus: 'Nonprofit501c3',
 };
 ---
@@ -57,9 +57,8 @@ const orgLd = {
 
     <div class="topbar">
       <div class="wrap topbar__inner">
-        <span>Call <a href={contact.phoneHref}><Todo id="F2">{contact.phone}</Todo></a></span>
+        <span>Call <a href={contact.phoneHref}>{contact.phone}</a></span>
         <span class="topbar__right">
-          <a href="open-items.html#F17" lang="es">Español (próximamente)</a>
           <a href="donate.html">Donate</a>
         </span>
       </div>
@@ -100,11 +99,11 @@ const orgLd = {
         <div>
           <h2 class="site-footer__h">Contact</h2>
           <address>
-            <Todo id="F2">{contact.street}</Todo><br />{contact.city}<br />
-            <a href={contact.phoneHref}><Todo id="F2">{contact.phone}</Todo></a><br />
-            <a href={`mailto:${contact.email}`}><Todo id="F2">{contact.email}</Todo></a>
+            {contact.street}<br />{contact.city}<br />
+            <a href={contact.phoneHref}>{contact.phone}</a><br />
+            <a href={`mailto:${contact.email}`}>{contact.email}</a>
           </address>
-          <p><Todo id="F3">{contact.hours}</Todo><br />{contact.appointment}</p>
+          <p>{contact.hours}<br />{contact.appointment}</p>
         </div>
         <div>
           <h2 class="site-footer__h">Who we serve</h2>
@@ -127,8 +126,8 @@ const orgLd = {
         </div>
       </div>
       <div class="wrap site-footer__legal">
-        <p>© {year} Vantage Point. <a href="open-items.html#T3">Accessibility statement</a> · <a href="open-items.html#T4">Privacy policy</a></p>
-        <p>Photographs are stock images used as placeholders and do not show Vantage Point clients. <a href="open-items.html#B1">B1</a></p>
+        <p>© {year} Vantage Point. <a href="open-items.html#T3">Accessibility statement</a> <Todo id="T3">to write</Todo> · <a href="open-items.html#T4">Privacy policy</a> <Todo id="T4">to write</Todo></p>
+        <p>Photographs outside the About page are stock images and do not show Vantage Point clients. <Todo id="B1">Replace with real photos</Todo></p>
       </div>
     </footer>
 

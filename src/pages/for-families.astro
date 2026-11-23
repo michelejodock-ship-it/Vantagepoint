@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import Quote from '../components/Quote.astro';
 import DemoFormNote from '../components/DemoFormNote.astro';
 
@@ -43,7 +42,7 @@ const questions = [
           <article id={x.id} class="vp-card vp-card--raised">
             <div class="vp-card__body">
               <h2 class="h3" style="font-size:20px;line-height:26px;margin:0">{x.q}</h2>
-              <p><Todo id={x.id === 'benefits' ? 'F11' : 'F10'}>{x.a}</Todo></p>
+              <p>{x.a}</p>
             </div>
           </article>
         ))}
@@ -58,10 +57,10 @@ const questions = [
         <h2>What other families say</h2>
       </div>
       <div class="grid grid--2">
-        <Quote cite="Parent of a client, Oceanside" todo="P3">
+        <Quote cite="Parent of a client, Oceanside">
           <p>“I worried about whether he would be safe and respected. His coach checked in with us every week until he was settled.”</p>
         </Quote>
-        <Quote cite="Guardian of a client, Escondido" todo="P3">
+        <Quote cite="Guardian of a client, Escondido">
           <p>“She picked the job herself. That mattered more to her than anything we could have arranged.”</p>
         </Quote>
       </div>

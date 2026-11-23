@@ -1,12 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
 import DemoFormNote from '../components/DemoFormNote.astro';
 import { contact } from '../data/site';
 
 const faqs = [
   { q: 'Who can get help from Vantage Point?', a: 'Adults with a disability who want paid work in the community. That includes physical, intellectual, developmental, sensory, mental health and learning disabilities. You do not need work experience.' },
-  { q: 'Does it cost anything?', a: 'No cost to you when the Department of Rehabilitation or your Regional Center pays for your services. Most of our clients pay nothing.' },
+  { q: 'Does it cost anything?', a: 'No. Our services are free to you when the Department of Rehabilitation or your Regional Center pays for them. If you don\'t have a DOR case yet, we help you get set up.' },
   { q: 'Will a job affect my SSI or SSDI?', a: 'Working can change your benefits, but many people earn more overall. Before you start a job, talk with a benefits counselor. DOR can connect you with one at no cost. We do not give benefits advice ourselves.' },
   { q: 'What kinds of jobs do people get?', a: 'Office, retail, food service, healthcare support, warehouse and logistics, and skilled trades. The job depends on what you want to do.' },
   { q: 'What if I don\'t drive?', a: 'We plan around how you get to work, including public transit and paratransit, and look for jobs on routes you can use.' },
@@ -22,7 +21,7 @@ const faqs = [
     <div class="wrap">
       <p class="vp-eyebrow">Find a job</p>
       <h1>Get help finding a job you want</h1>
-      <p class="lead">We help adults with disabilities find paid jobs in the community and keep them. <Todo id="F6">There is no cost to you when DOR or your Regional Center funds your services.</Todo></p>
+      <p class="lead">We help adults with disabilities find paid jobs in the community and keep them. There is no cost to you when DOR or your Regional Center pays for your services.</p>
     </div>
   </section>
 
@@ -34,8 +33,8 @@ const faqs = [
         <p>Do you already get services from a Regional Center? You may be able to work with us through your Regional Center's Self-Determination program instead.</p>
       </div>
       <div class="callout">
-        <h3>Not sure where to begin?</h3>
-        <p>Call us at <a href={contact.phoneHref}><Todo id="F2">{contact.phone}</Todo></a> or use the form below. We will help you open a DOR case.</p>
+        <h3>No DOR case yet?</h3>
+        <p>We work with people who have a DOR case, so that our services are free to you. If you don't have one, we will help you get set up. Call <a href={contact.phoneHref}>{contact.phone}</a> or use the form below.</p>
       </div>
     </div>
   </section>
@@ -48,19 +47,19 @@ const faqs = [
       </div>
       <ol class="steps">
         <li>
-          <h3>Open a DOR case</h3>
-          <p>Apply online or call your local DOR office. A DOR counselor meets with you to talk about your goals and checks that you are eligible.</p>
-          <span class="when"><Todo id="F7">About 2 to 8 weeks</Todo></span>
+          <h3>Get set up with DOR</h3>
+          <p>Open a case with the Department of Rehabilitation and tell your counselor you want Vantage Point. We can help you through the process. Your counselor sends us a referral.</p>
+          <span class="when">Assigned to us within 30 days</span>
         </li>
         <li>
-          <h3>Ask for Vantage Point</h3>
-          <p>Tell your counselor you want to work with Vantage Point. Your counselor sends us a referral.</p>
-          <span class="when">We are assigned in 14 to 28 days</span>
+          <h3>Intake and employment preparation</h3>
+          <p>A 1-hour intake appointment to learn your goals, then 2 to 3 one-hour appointments on your résumé, interview practice and job search plan.</p>
+          <span class="when">About 3 to 4 one-hour appointments</span>
         </li>
         <li>
-          <h3>Meet your job developer</h3>
-          <p>We call you to set up a first meeting. Together we learn what you want, build your résumé and start applying.</p>
-          <span class="when"><Todo id="F7">First job usually in 2 to 4 months</Todo></span>
+          <h3>Job placement</h3>
+          <p>Your job developer finds employers that match your interests, helps you apply and prepares you for interviews, with weekly check-ins along the way.</p>
+          <span class="when">2 to 4 months on average</span>
         </li>
       </ol>
       <p class="muted small" style="margin-top: var(--space-4)">After you are hired, a job coach helps you learn the job, and we keep in touch with you and your employer.</p>
@@ -79,21 +78,21 @@ const faqs = [
           <img class="vp-card__media" src="images/happy-retail-counter.jpg" alt="A shop employee smiles as she hands a card back to a customer." width="1400" height="933" loading="lazy" />
           <div class="vp-card__body">
             <h3>Referred by DOR</h3>
-            <p><Todo id="F9">Job placement, coaching and support after hiring for people with a DOR case.</Todo></p>
+            <p>Job placement, coaching and support after hiring for people with a DOR case.</p>
           </div>
         </article>
         <article class="vp-card">
           <img class="vp-card__media" src="images/happy-workshop-goggles.jpg" alt="A workshop employee lifts her safety goggles and smiles." width="1400" height="934" loading="lazy" />
           <div class="vp-card__body">
             <h3>Regional Center clients</h3>
-            <p><Todo id="F9">Employment services paid through the Regional Center Self-Determination Program.</Todo></p>
+            <p>Employment services paid through the Regional Center Self-Determination Program.</p>
           </div>
         </article>
         <article class="vp-card">
           <img class="vp-card__media" src="images/coaching-whiteboard.jpg" alt="A man using a wheelchair, seen from behind, talks with a colleague standing at a whiteboard." width="934" height="1400" loading="lazy" />
           <div class="vp-card__body">
-            <h3>Time To Shine and WorkWell</h3>
-            <p><Todo id="F9">Who each program is for and who pays: to be written by Vantage Point.</Todo></p>
+            <h3>Time To Shine</h3>
+            <p>Our step-by-step program: intake, weekly employment preparation, placement and retention, with a Time to Shine handbook of tools and tips.</p>
           </div>
         </article>
       </div>
@@ -105,7 +104,7 @@ const faqs = [
       <div class="prose">
         <p class="vp-eyebrow">Start here</p>
         <h2>Ask us to help you start</h2>
-        <p>Fill in this short form and we will call you, usually within two business days. You can also fill it in for someone you support.</p>
+        <p>Fill in this short form and we will call you. If you don't have a DOR case yet, we will help you get set up. You can also fill it in for someone you support.</p>
         <p>We will not ask about your disability here. We talk about that in person, only as much as you choose.</p>
       </div>
       <form class="form-card" data-demo-form aria-label="Help me start">
@@ -141,13 +140,11 @@ const faqs = [
         <p class="vp-eyebrow">Questions</p>
         <h2>Common questions</h2>
       </div>
-      <Todo id="F16" block>
-        <div class="faq">
-          {faqs.map((f) => (
-            <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>
-          ))}
-        </div>
-      </Todo>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details><summary>{f.q}</summary><div><p>{f.a}</p></div></details>
+        ))}
+      </div>
     </div>
   </section>
 </Base>

@@ -1,10 +1,14 @@
 ---
 import Base from '../layouts/Base.astro';
 import Todo from '../components/Todo.astro';
+import { staff, board, type Person } from '../data/team';
+
+const initials = (n: string) => n.split(' ').map((w) => w[0]).slice(0, 2).join('');
+const alt = (p: Person) => p.alt ?? `${p.name}, ${p.role}.`;
 ---
 <Base
   title="About Vantage Point: Mission, Team and Board | Disability Employment Nonprofit, Carlsbad CA"
-  description="Vantage Point is a 501(c)(3) nonprofit in Carlsbad, California, placing people with disabilities in integrated, competitive employment since 2020."
+  description="Vantage Point is a 501(c)(3) nonprofit in Carlsbad, California, placing people with disabilities in integrated, competitive employment since 2020. Meet our team and board."
   current="about"
 >
   <section class="page-hero vp-on-brand">
@@ -19,10 +23,8 @@ import Todo from '../components/Todo.astro';
     <div class="wrap split">
       <div class="prose">
         <h2>Our story</h2>
-        <Todo id="P9" block>
-          <p>Vantage Point was founded in <Todo id="F1">2020</Todo> in North County San Diego with one idea: people with disabilities should be placed in real jobs, at real wages, matched to what they want to do.</p>
-          <p>Since then we have placed more than 780 people in competitive, integrated jobs, and become an approved vendor of the California Department of Rehabilitation in nine districts.</p>
-        </Todo>
+        <p>Vantage Point was founded in 2020 by Michele Jodock, a clinical social worker and job developer who had spent a decade placing people with disabilities in custom jobs in the community. She built Vantage Point on one idea: people with disabilities belong in real jobs, at real wages, matched to what they want to do.</p>
+        <p>Since then we have placed more than 1,000 people in competitive, integrated jobs. We are an approved vendor of the California Department of Rehabilitation, authorized statewide, and were named DOR Vendor of the Year.</p>
         <h3 style="margin-top: var(--space-6)">What we believe</h3>
         <ul>
           <li>Work in the community, alongside coworkers without disabilities, at the same pay.</li>
@@ -35,41 +37,67 @@ import Todo from '../components/Todo.astro';
     </div>
   </section>
 
-  <section class="section section--sand">
+  <section class="section section--sand" id="team">
     <div class="wrap">
       <div class="vp-section-header">
         <p class="vp-eyebrow">Team</p>
         <h2>The people you will work with</h2>
+        <p>Job developers find the job. Job coaches help you learn it and settle in.</p>
       </div>
-      <Todo id="P8" block>
-        <div class="grid grid--4">
-          {['Founder and Executive Director', 'Director of Employment Services', 'Job Developer', 'Job Coach'].map((role, i) => (
-            <div class="person">
-              <div class="ring-placeholder" aria-hidden="true"><span>{String.fromCharCode(65 + i)}</span></div>
-              <h3>Staff name</h3>
-              <p>{role}</p>
-            </div>
-          ))}
-        </div>
-      </Todo>
-      <h3 style="margin-top: var(--space-12)">Board of directors</h3>
-      <Todo id="P8" block><p>Board member names and affiliations to add.</p></Todo>
+      <div class="grid grid--3 team-grid">
+        {staff.map((p) => (
+          <article class="team-card">
+            {p.photo
+              ? <img class="vp-ring-photo" src={`team/${p.photo}`} alt={alt(p)} width="160" height="160" loading="lazy" />
+              : <div class="ring-placeholder ring-placeholder--160" role="img" aria-label={`${p.name} (photo coming soon)`}><span>{initials(p.name)}</span></div>}
+            <h3>{p.name}</h3>
+            <p class="team-card__role">{p.role}</p>
+            {p.bio.length > 0
+              ? <details class="team-card__bio"><summary>Read bio</summary>{p.bio.map((b) => <p>{b}</p>)}</details>
+              : <p class="small"><Todo id="P8">Bio to add</Todo></p>}
+            {!p.photo && p.bio.length > 0 && <p class="small"><Todo id="P8">Photo to add</Todo></p>}
+          </article>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="section" id="careers">
+  <section class="section" id="board">
+    <div class="wrap">
+      <div class="vp-section-header">
+        <p class="vp-eyebrow">Board of directors</p>
+        <h2>Our board</h2>
+      </div>
+      <div class="grid grid--2">
+        {board.map((p) => (
+          <article class="board-card">
+            <img class="vp-ring-photo vp-ring-photo--sm" src={`team/${p.photo}`} alt={alt(p)} width="96" height="96" loading="lazy" />
+            <div>
+              <h3>{p.name}</h3>
+              <p class="team-card__role">{p.org}</p>
+              {p.bio.map((b) => <p>{b}</p>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tint" id="careers">
     <div class="wrap split">
       <div class="prose">
         <p class="vp-eyebrow">Careers at Vantage Point</p>
         <h2>Work at Vantage Point</h2>
-        <p>Looking for a job as a client? <a href="find-a-job.html">Start here</a> instead. This section is for people who want to join our staff as job developers, coaches and support roles.</p>
-        <p><Todo id="F2">Open positions and how to apply</Todo></p>
+        <p>Looking for a job as a client? <a href="find-a-job.html">Start here</a> instead. This section is for people who want to join our staff as job developers, job coaches and support roles.</p>
+        <p>To ask about open positions, email <a href="mailto:contact@usevantagepoint.com?subject=Careers">contact@usevantagepoint.com</a>.</p>
       </div>
       <div class="callout">
         <h3>Credentials</h3>
         <ul class="prose" style="margin:0">
-          <li>501(c)(3) nonprofit</li>
-          <li>Approved vendor, California Department of Rehabilitation</li>
+          <li>501(c)(3) nonprofit, federal tax ID 35-2690181</li>
+          <li>Approved vendor, California Department of Rehabilitation, authorized statewide</li>
+          <li>DOR Vendor of the Year</li>
+          <li>10News Leadership Award, May 2022</li>
           <li><Todo id="P5">Accreditation, if held</Todo></li>
         </ul>
       </div>

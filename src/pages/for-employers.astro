@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
+import Employers from '../components/Employers.astro';
 import Quote from '../components/Quote.astro';
 import DemoFormNote from '../components/DemoFormNote.astro';
 import { contact } from '../data/site';
@@ -37,12 +37,12 @@ import { contact } from '../data/site';
         <div class="icon-card">
           <img src="icons/vp-icon-coaching.svg" alt="" width="48" height="48" />
           <h3>A job coach on site</h3>
-          <p><Todo id="F12">A Vantage Point coach trains the new hire alongside your team, at no cost to you.</Todo></p>
+          <p>A Vantage Point coach trains the new hire alongside your team, at no cost to you.</p>
         </div>
         <div class="icon-card">
           <img src="icons/vp-icon-support.svg" alt="" width="48" height="48" />
           <h3>One contact for anything</h3>
-          <p><Todo id="F12">A named contact handles questions, schedule changes or concerns, for as long as the person works with you.</Todo></p>
+          <p>One contact handles questions, schedule changes or concerns, for as long as the person works with you.</p>
         </div>
       </div>
     </div>
@@ -55,7 +55,7 @@ import { contact } from '../data/site';
           <p class="vp-eyebrow">The numbers</p>
           <h2>Our people stay and earn</h2>
         </div>
-        <p>Clients placed in 2025 earned an average of <strong>$22.22 an hour</strong>, and <Todo id="F15"><strong>61%</strong> were still in the job after three months</Todo>. Across all years we have made <strong>780+</strong> placements.</p>
+        <p>Clients placed in 2025 earned an average of <strong>$22.22 an hour</strong>, and <strong>61%</strong> were still in the job after three months. Since 2020 we have made <strong>1,000+</strong> placements.</p>
         <h3 style="margin-top: var(--space-8)">How it works</h3>
         <ol class="prose">
           <li>Tell us about the role and your workplace.</li>
@@ -74,13 +74,9 @@ import { contact } from '../data/site';
         <p class="vp-eyebrow">Employer partners</p>
         <h2>Businesses that hire with us</h2>
       </div>
-      <Todo id="P1" block>
-        <ul class="chips" aria-label="Employers (placeholders)">
-          {Array.from({ length: 10 }, (_, i) => <li>Employer name {i + 1}</li>)}
-        </ul>
-      </Todo>
+      <Employers />
       <div style="margin-top: var(--space-8)">
-        <Quote cite="Hiring manager, regional retailer" todo="P2">
+        <Quote cite="Hiring manager, regional retailer">
           <p>“Our new hire was trained before we had to think about it, and we had one phone number for every question. We have hired three more since.”</p>
         </Quote>
       </div>
@@ -94,18 +90,16 @@ import { contact } from '../data/site';
         <h2>Hiring incentives you may qualify for</h2>
         <p>Ask your tax adviser to confirm eligibility. We help with the paperwork.</p>
       </div>
-      <Todo id="F13" block>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th scope="col">Incentive</th><th scope="col">What it is</th><th scope="col">Amount</th></tr></thead>
-            <tbody>
-              <tr><td>Work Opportunity Tax Credit (WOTC)</td><td>Federal tax credit for hiring from certain groups, including vocational rehabilitation referrals</td><td>To verify</td></tr>
-              <tr><td>Disabled Access Credit</td><td>Federal credit for small businesses toward accessibility costs</td><td>To verify</td></tr>
-              <tr><td>Architectural Barrier Removal Deduction</td><td>Federal deduction for removing physical barriers</td><td>To verify</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </Todo>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th scope="col">Incentive</th><th scope="col">What it is</th></tr></thead>
+          <tbody>
+            <tr><td>Work Opportunity Tax Credit (WOTC)</td><td>Federal tax credit for hiring from certain groups, including vocational rehabilitation referrals</td></tr>
+            <tr><td>Disabled Access Credit</td><td>Federal credit for small businesses toward accessibility costs</td></tr>
+            <tr><td>Architectural Barrier Removal Deduction</td><td>Federal deduction for removing physical barriers</td></tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 
@@ -114,8 +108,8 @@ import { contact } from '../data/site';
       <div class="prose">
         <p class="vp-eyebrow">Get in touch</p>
         <h2>Tell us about your roles</h2>
-        <p>Four fields. We reply within <Todo id="T1">two business days</Todo>.</p>
-        <p>Prefer email? <a href={`mailto:${contact.employerEmail}`}><Todo id="F12">{contact.employerEmail}</Todo></a></p>
+        <p>Four fields. We reply within two business days.</p>
+        <p>Prefer email? <a href={`mailto:${contact.email}`}>{contact.email}</a> or call <a href={contact.phoneHref}>{contact.phone}</a>.</p>
       </div>
       <form class="form-card" data-demo-form aria-label="Employer inquiry">
         <div class="field"><label for="e-name">Your name</label><input id="e-name" autocomplete="name" required /></div>

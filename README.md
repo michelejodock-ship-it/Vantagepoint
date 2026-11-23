@@ -2,7 +2,7 @@
 
 A working prototype of the new usevantagepoint.com, built from the November 2026 Website Assessment and brand kit v1. It shows the new structure: four audience doors on the homepage, a new Families page, an employer page built around the business case, a sharper DOR referral page, and contact details on every page.
 
-**This is a demo.** Text highlighted in amber with a tag (F2, P1, …) is a placeholder that Vantage Point staff need to supply or confirm. Each tag links to `open-items.html`, which lists every gap. Use the "Highlights on/off" button in the top bar to see the page without markers. Forms do not send, and every photograph is a stock image.
+**This is a demo.** Text highlighted in amber with a tag (T1, P8, …) is still open. Each tag links to `open-items.html`, which lists every remaining gap. Use the "Highlights on/off" button in the top bar to see the page without markers. Forms do not send. Team and board photos and bios come from the current usevantagepoint.com (`src/data/team.ts`); all other photographs are stock images.
 
 ## Pages
 

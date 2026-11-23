@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
+import Employers from '../components/Employers.astro';
 import Stats from '../components/Stats.astro';
 import Quote from '../components/Quote.astro';
 import { contact } from '../data/site';
@@ -14,12 +14,12 @@ const doors = [
 ---
 <Base
   title="Employment Services for People with Disabilities | San Diego and Southern California | Vantage Point"
-  description="Vantage Point places people with disabilities in competitive jobs at real wages: 780+ placements, $22.22 average hourly wage in 2025. A DOR-approved nonprofit in Carlsbad, CA."
+  description="Vantage Point places people with disabilities in competitive jobs at real wages: 1,000+ placements, $22.22 average hourly wage in 2025. A DOR-approved nonprofit in Carlsbad, CA."
 >
   <section class="vp-hero vp-on-brand">
     <div class="vp-hero__copy">
       <p class="vp-eyebrow">Jobs and career support for people with disabilities</p>
-      <h1><Todo id="F5">780+ people with disabilities placed in competitive jobs, at an average of $22.22 an hour.</Todo></h1>
+      <h1>1,000+ people with disabilities placed in competitive jobs, at an average of $22.22 an hour.</h1>
       <p class="vp-hero__lead">Real jobs at real wages, one person at a time. We match each person's interests to an employer, then stay on to coach.</p>
       <div class="vp-btn-row">
         <a class="vp-btn vp-btn--primary" href="find-a-job.html#start">Get started</a>
@@ -80,9 +80,9 @@ const doors = [
         <h2>Three steps from first call to first paycheck</h2>
       </div>
       <ol class="steps">
-        <li><h3>Open a DOR case</h3><p>Apply with the California Department of Rehabilitation. We can help you start if you have not applied.</p><span class="when">Week 1</span></li>
-        <li><h3>Ask for Vantage Point</h3><p>Tell your DOR counselor you want Vantage Point. They send us a referral.</p><span class="when">Assigned in 14 to 28 days</span></li>
-        <li><h3>Meet your job developer</h3><p>We call you, learn your goals and start the search together.</p><span class="when"><Todo id="F7">Typical time to a job: to confirm</Todo></span></li>
+        <li><h3>Get set up with DOR</h3><p>Open a case with the California Department of Rehabilitation and ask for Vantage Point. We help you through it.</p><span class="when">Assigned within 30 days</span></li>
+        <li><h3>Intake and preparation</h3><p>A 1-hour intake, then 2 to 3 one-hour sessions on your résumé, interviews and goals.</p><span class="when">About 2 to 4 weeks</span></li>
+        <li><h3>Job placement</h3><p>Your job developer finds employers that fit and checks in with you every week.</p><span class="when">2 to 4 months on average</span></li>
       </ol>
       <p style="margin-top: var(--space-6)"><a class="vp-btn vp-btn--primary" href="find-a-job.html">See the full guide</a></p>
     </div>
@@ -90,7 +90,7 @@ const doors = [
 
   <section class="section section--tint">
     <div class="wrap">
-      <Quote cite="Client, placed in 2025" todo="P4">
+      <Quote cite="Client, placed in 2025">
         <p>“They asked what I wanted to do before they asked what I couldn't do. Six weeks later I had a job I actually like.”</p>
       </Quote>
     </div>
@@ -102,11 +102,7 @@ const doors = [
         <p class="vp-eyebrow">Recent placements</p>
         <h2>Employers who have hired through Vantage Point</h2>
       </div>
-      <Todo id="P1" block>
-        <ul class="chips" aria-label="Employers (placeholders)">
-          {Array.from({ length: 8 }, (_, i) => <li>Employer name {i + 1}</li>)}
-        </ul>
-      </Todo>
+      <Employers />
       <p style="margin-top: var(--space-6)"><a href="results.html">See all results and placements →</a></p>
     </div>
   </section>
@@ -116,15 +112,14 @@ const doors = [
       <div>
         <div class="vp-section-header">
           <p class="vp-eyebrow">Where we work</p>
-          <h2>Based in Carlsbad, serving <Todo id="F4">San Diego, Southern California and remote clients</Todo></h2>
+          <h2>Based in Carlsbad, serving San Diego and Southern California</h2>
         </div>
-        <p>Vantage Point is an approved vendor of the California Department of Rehabilitation in nine DOR districts, including Blind Field Services. If you live outside San Diego County, ask us. We may still be able to serve you.</p>
-        <p><a href="for-dor-staff.html#areas">See all service areas →</a></p>
+        <p>Vantage Point is an approved vendor of the California Department of Rehabilitation, authorized statewide. Most of our clients live in San Diego County and Southern California, and we also offer remote services. If you live elsewhere in California, ask us.</p>
       </div>
       <dl class="facts">
-        <div><dt>Office</dt><dd><Todo id="F2">{contact.street}</Todo>, {contact.city}</dd></div>
-        <div><dt>Hours</dt><dd><Todo id="F3">{contact.hours}</Todo>. {contact.appointment}.</dd></div>
-        <div><dt>Call</dt><dd><a href={contact.phoneHref}><Todo id="F2">{contact.phone}</Todo></a></dd></div>
+        <div><dt>Office</dt><dd>{contact.street}, {contact.city}</dd></div>
+        <div><dt>Hours</dt><dd>{contact.hours}. {contact.appointment}.</dd></div>
+        <div><dt>Call</dt><dd><a href={contact.phoneHref}>{contact.phone}</a></dd></div>
       </dl>
     </div>
   </section>
