@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import Quote from '../components/Quote.astro';
-import DemoFormNote from '../components/DemoFormNote.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Field from '../components/Field.astro';
 
 const questions = [
   { id: 'cost', q: 'What does it cost?', a: 'Nothing to your family when the Department of Rehabilitation (DOR) or the Regional Center pays for services, which covers most of the people we serve.' },
@@ -75,21 +76,16 @@ const questions = [
         <p>A staff member will call to answer your questions. There is no obligation, and your family member does not need a DOR case yet.</p>
         <img class="rounded" src="images/happy-team.jpg" alt="Coworkers laugh together over a notebook." width="1400" height="933" loading="lazy" />
       </div>
-      <form class="form-card" data-demo-form aria-label="Family call-back request">
-        <div class="field"><label for="f-name">Your name</label><input id="f-name" autocomplete="name" required /></div>
+      <ContactForm subject="For Families: call-back request" label="Family call-back request" submit="Request a call" id="family-form">
+        <Field id="f-name" name="name" label="Your name" required autocomplete="name" />
         <div class="field-row">
-          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" type="tel" autocomplete="tel" required /></div>
-          <div class="field"><label for="f-time">Best time to call</label>
-            <select id="f-time"><option>Morning</option><option>Afternoon</option><option>Any time</option></select>
-          </div>
+          <Field id="f-phone" name="phone" label="Phone" type="tel" required autocomplete="tel" />
+          <Field id="f-time" name="best_time" label="Best time to call" type="select" required options={['Morning', 'Afternoon', 'Any time']} />
         </div>
-        <div class="field"><label for="f-rel">Your relationship</label>
-          <select id="f-rel"><option>Parent</option><option>Guardian or conservator</option><option>Other family member</option><option>Caregiver or support staff</option></select>
-        </div>
-        <div class="field"><label for="f-q">What would you like to ask? <span class="hint">(optional)</span></label><textarea id="f-q"></textarea></div>
-        <button class="vp-btn vp-btn--primary" type="submit">Request a call</button>
-        <DemoFormNote />
-      </form>
+        <Field id="f-email" name="email" label="Email" type="email" autocomplete="email" />
+        <Field id="f-rel" name="relationship" label="Your relationship" type="select" required options={['Parent', 'Guardian or conservator', 'Other family member', 'Caregiver or support staff']} />
+        <Field id="f-q" name="message" label="What would you like to ask?" type="textarea" />
+      </ContactForm>
     </div>
   </section>
 </Base>

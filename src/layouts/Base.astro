@@ -2,7 +2,6 @@
 import '../styles/tokens.css';
 import '../styles/bundle.css';
 import '../styles/site.css';
-import Todo from '../components/Todo.astro';
 import { contact, nav } from '../data/site';
 
 interface Props {
@@ -38,31 +37,19 @@ const orgLd = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@500;600;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet" />
     <script type="application/ld+json" set:html={JSON.stringify(orgLd)} />
-    <script is:inline>
-      try { if (localStorage.getItem('vp-hide-todos') === '1') document.documentElement.classList.add('hide-todos'); } catch (e) {}
-    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to main content</a>
 
-    <div class="demo-bar" role="region" aria-label="Demo notice">
-      <div class="wrap demo-bar__inner">
-        <p><strong>Demo prototype.</strong> Highlighted text is a placeholder that Vantage Point staff need to supply or confirm.</p>
-        <div class="demo-bar__actions">
-          <button type="button" class="demo-bar__toggle" aria-pressed="true" data-todo-toggle>Highlights on</button>
-          <a href="open-items.html">See all open items</a>
-        </div>
-      </div>
-    </div>
-
-    <div class="topbar">
+    <nav class="topbar" aria-label="Quick contact">
       <div class="wrap topbar__inner">
         <span>Call <a href={contact.phoneHref}>{contact.phone}</a></span>
         <span class="topbar__right">
+          <a href="contact.html">Contact</a>
           <a href="donate.html">Donate</a>
         </span>
       </div>
-    </div>
+    </nav>
 
     <header class="site-header">
       <div class="wrap site-header__inner">
@@ -126,42 +113,72 @@ const orgLd = {
         </div>
       </div>
       <div class="wrap site-footer__legal">
-        <p>© {year} Vantage Point. <a href="open-items.html#T3">Accessibility statement</a> <Todo id="T3">to write</Todo> · <a href="open-items.html#T4">Privacy policy</a> <Todo id="T4">to write</Todo></p>
-        <p>Photographs outside the About page are stock images and do not show Vantage Point clients. <Todo id="B1">Replace with real photos</Todo></p>
+        <p>© {year} Vantage Point. Federal tax ID 35-2690181.</p>
+        <p><a href="accessibility.html">Accessibility</a> · <a href="privacy.html">Privacy</a> · <a href="contact.html">Contact</a></p>
       </div>
     </footer>
 
     <script is:inline>
       (function () {
-        var root = document.documentElement;
-        var t = document.querySelector('[data-todo-toggle]');
-        function sync() {
-          var off = root.classList.contains('hide-todos');
-          t.setAttribute('aria-pressed', off ? 'false' : 'true');
-          t.textContent = off ? 'Highlights off' : 'Highlights on';
-        }
-        if (t) {
-          sync();
-          t.addEventListener('click', function () {
-            root.classList.toggle('hide-todos');
-            try { localStorage.setItem('vp-hide-todos', root.classList.contains('hide-todos') ? '1' : '0'); } catch (e) {}
-            sync();
-          });
-        }
+        // Mobile menu: toggle, and close with Escape.
         var nb = document.querySelector('[data-nav-toggle]');
         var nav = document.getElementById('site-nav');
         if (nb && nav) {
-          nb.addEventListener('click', function () {
-            var open = nb.getAttribute('aria-expanded') === 'true';
-            nb.setAttribute('aria-expanded', open ? 'false' : 'true');
-            nav.classList.toggle('is-open', !open);
+          var setOpen = function (open) {
+            nb.setAttribute('aria-expanded', open ? 'true' : 'false');
+            nav.classList.toggle('is-open', open);
+          };
+          nb.addEventListener('click', function () { setOpen(nb.getAttribute('aria-expanded') !== 'true'); });
+          document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && nb.getAttribute('aria-expanded') === 'true') { setOpen(false); nb.focus(); }
           });
         }
-        document.querySelectorAll('form[data-demo-form]').forEach(function (f) {
+
+        // Forms: check required fields, explain errors next to each field,
+        // then send to Web3Forms and announce the result.
+        var FAIL = 'Sorry, your message did not send. Please call (760) 666-8397 or email contact@usevantagepoint.com.';
+        document.querySelectorAll('form[data-w3f]').forEach(function (f) {
+          f.setAttribute('novalidate', '');
+          var status = f.querySelector('.form-status');
+          var btn = f.querySelector('button[type="submit"]');
+          var say = function (msg, kind) {
+            status.textContent = msg;
+            status.className = 'form-status' + (kind ? ' form-status--' + kind : '');
+          };
+          var check = function (el) {
+            var err = document.getElementById(el.id + '-error');
+            var msg = '';
+            if (el.validity.valueMissing) msg = 'Please fill in ' + el.labels[0].textContent.replace(/\s*\*|\(optional\)/g, '').trim().toLowerCase() + '.';
+            else if (el.validity.typeMismatch && el.type === 'email') msg = 'Please enter an email address like name@example.com.';
+            if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+            if (err) err.textContent = msg;
+            return !msg;
+          };
+          f.querySelectorAll('input[id], textarea[id], select[id]').forEach(function (el) {
+            el.addEventListener('blur', function () { if (el.hasAttribute('aria-invalid')) check(el); });
+          });
           f.addEventListener('submit', function (e) {
             e.preventDefault();
-            var msg = f.querySelector('.form-demo-msg');
-            if (msg) { msg.hidden = false; msg.focus(); }
+            var fields = Array.prototype.slice.call(f.querySelectorAll('input[id], textarea[id], select[id]'));
+            var bad = fields.filter(function (el) { return !check(el); });
+            if (bad.length) {
+              say(bad.length === 1 ? 'One field needs attention.' : bad.length + ' fields need attention.', 'error');
+              bad[0].focus({ preventScroll: true });
+              bad[0].scrollIntoView({ block: 'center' });
+              return;
+            }
+            btn.disabled = true;
+            say('Sending…');
+            fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
+              .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return r.ok && j.success !== false; }); })
+              .then(function (ok) {
+                if (ok) { f.reset(); say('Thank you. We received your message and will be in touch within two business days.', 'ok'); }
+                else say(FAIL, 'error');
+                status.focus({ preventScroll: true });
+                status.scrollIntoView({ block: 'center' });
+              })
+              .catch(function () { say(FAIL, 'error'); status.focus(); })
+              .then(function () { btn.disabled = false; });
           });
         });
       })();

@@ -1,49 +1,81 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Field from '../components/Field.astro';
+import { contact } from '../data/site';
+
+const report = 'https://img1.wsimg.com/blobby/go/ebcbcce4-e2d9-409c-b8fa-d4f82aafcabe/downloads/c786896c-a397-4183-a741-a03854059e72/VANTAGE%20POINT%20INC.%20-%20ANNUAL%20IMPACT%20REPORT%20(2).pdf';
 ---
 <Base
-  title="Donate to Vantage Point | Support Jobs for People with Disabilities"
-  description="Support job coaching and career services for people with disabilities in San Diego and Southern California. Donate, attend the gala or sponsor."
+  title="Support Vantage Point | Give, Attend the Gala or Sponsor"
+  description="Support job coaching and career services for people with disabilities in San Diego and Southern California. Tell us how you would like to give, attend or sponsor."
 >
   <section class="page-hero vp-on-brand">
     <div class="wrap">
       <p class="vp-eyebrow">Support us</p>
       <h1>Your gift helps someone get to work</h1>
-      <p class="lead">Public funding pays for core services. Donations pay for what it does not cover: extra coaching, transportation help and outreach to new employers.</p>
+      <p class="lead">Public funding pays for core services. Gifts pay for what it does not cover: extra coaching, help getting to work, and outreach to new employers.</p>
     </div>
   </section>
 
   <section class="section">
-    <div class="wrap grid grid--3">
-      <div class="vp-card"><div class="vp-card__body">
-        <img src="icons/vp-icon-support.svg" alt="" width="48" height="48" />
-        <h3>Give once or monthly</h3>
-        <p>Secure online giving. 501(c)(3); gifts are tax-deductible as allowed by law.</p>
-        <p><a class="vp-btn vp-btn--give" href="open-items.html#T2">Donate</a></p>
-        <p class="small"><Todo id="T2">Payment processor to connect</Todo></p>
-      </div></div>
-      <div class="vp-card"><div class="vp-card__body">
-        <img src="icons/vp-icon-goal.svg" alt="" width="48" height="48" />
-        <h3>Annual gala</h3>
-        <p>Join us on December 9, 2026 to celebrate this year's placements.</p>
-        <p><a class="vp-btn vp-btn--secondary" href="open-items.html#T2">Get tickets</a></p>
-        <p class="small"><Todo id="T2">Venue and ticket link to add</Todo></p>
-      </div></div>
-      <div class="vp-card"><div class="vp-card__body">
-        <img src="icons/vp-icon-people.svg" alt="" width="48" height="48" />
-        <h3>Sponsor</h3>
-        <p>Businesses can sponsor the gala or a program year.</p>
-        <p><a class="vp-btn vp-btn--secondary" href="contact.html">Ask about sponsorship</a></p>
-        <p class="small"><Todo id="T2">Sponsorship levels to add</Todo></p>
-      </div></div>
+    <div class="wrap">
+      <div class="vp-section-header">
+        <p class="vp-eyebrow">Ways to help</p>
+        <h2>Three ways to support Vantage Point</h2>
+        <p>We do not take donations online. Tell us how you would like to help and a staff member will follow up personally.</p>
+      </div>
+      <div class="grid grid--3">
+        <div class="vp-card"><div class="vp-card__body">
+          <img src="icons/vp-icon-support.svg" alt="" width="48" height="48" />
+          <h3>Make a gift</h3>
+          <p>Give by check or arrange a gift with our team. Vantage Point is a 501(c)(3) nonprofit; gifts are tax-deductible as allowed by law.</p>
+        </div></div>
+        <div class="vp-card"><div class="vp-card__body">
+          <img src="icons/vp-icon-goal.svg" alt="" width="48" height="48" />
+          <h3>Attend our annual gala</h3>
+          <p>Celebrate the year’s placements with clients, families and employers. Ask to be on the invitation list for the next gala.</p>
+        </div></div>
+        <div class="vp-card"><div class="vp-card__body">
+          <img src="icons/vp-icon-people.svg" alt="" width="48" height="48" />
+          <h3>Sponsor</h3>
+          <p>Businesses can sponsor the gala or a program year, and hire through us too.</p>
+        </div></div>
+      </div>
     </div>
   </section>
 
-  <section class="section section--sand">
+  <section class="section section--tint" id="give">
+    <div class="wrap split split--top">
+      <div class="prose">
+        <p class="vp-eyebrow">Get in touch</p>
+        <h2>Tell us how you would like to help</h2>
+        <p>We will reply within two business days. You can also call <a href={contact.phoneHref}>{contact.phone}</a>.</p>
+        <p>Vantage Point is a 501(c)(3) nonprofit. Federal tax ID 35-2690181.</p>
+      </div>
+      <ContactForm subject="Donate: giving, gala or sponsorship" label="Support Vantage Point" submit="Send" id="give-form">
+        <div class="field-row">
+          <Field id="g-name" name="name" label="Your name" required autocomplete="name" />
+          <Field id="g-phone" name="phone" label="Phone" type="tel" autocomplete="tel" />
+        </div>
+        <Field id="g-email" name="email" label="Email" type="email" required autocomplete="email" />
+        <fieldset class="field">
+          <legend>I am interested in <span class="hint">(optional)</span></legend>
+          <div class="radio-row">
+            <label><input type="checkbox" name="interest_gift" value="Yes" /> Making a gift</label>
+            <label><input type="checkbox" name="interest_gala" value="Yes" /> The gala</label>
+            <label><input type="checkbox" name="interest_sponsor" value="Yes" /> Sponsoring</label>
+          </div>
+        </fieldset>
+        <Field id="g-msg" name="message" label="Message" type="textarea" />
+      </ContactForm>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <h2>Where the money goes</h2>
-      <p>Read our <a href="https://img1.wsimg.com/blobby/go/ebcbcce4-e2d9-409c-b8fa-d4f82aafcabe/downloads/c786896c-a397-4183-a741-a03854059e72/VANTAGE%20POINT%20INC.%20-%20ANNUAL%20IMPACT%20REPORT%20(2).pdf">2024 Annual Impact Report</a> (PDF), or see all our tax filings on the <a href="results.html">Results</a> page.</p>
+      <p>Read our <a href={report}>2024 Annual Impact Report (PDF)</a>, or see all our tax filings on the <a href="results.html#reports">Results</a> page.</p>
     </div>
   </section>
 </Base>

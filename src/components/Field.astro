@@ -1,0 +1,29 @@
+---
+// Labeled text input, email, phone, select or textarea with a visible
+// required marker, an optional hint, and an error slot announced on submit.
+interface Props {
+  id: string;
+  name: string;
+  label: string;
+  type?: 'text' | 'email' | 'tel' | 'textarea' | 'select';
+  required?: boolean;
+  autocomplete?: string;
+  hint?: string;
+  options?: string[];
+  placeholder?: string;
+}
+const { id, name, label, type = 'text', required = false, autocomplete, hint, options = [], placeholder } = Astro.props;
+const hintId = hint ? `${id}-hint` : undefined;
+const errId = `${id}-error`;
+const describedby = [hintId, errId].filter(Boolean).join(' ');
+---
+<div class="field">
+  <label for={id}>{label}{required && <span class="req" aria-hidden="true"> *</span>}{!required && <span class="hint"> (optional)</span>}</label>
+  {hint && <span class="hint" id={hintId}>{hint}</span>}
+  {type === 'textarea'
+    ? <textarea id={id} name={name} required={required} aria-describedby={describedby} placeholder={placeholder}></textarea>
+    : type === 'select'
+      ? <select id={id} name={name} required={required} aria-describedby={describedby}>{options.map((o) => <option>{o}</option>)}</select>
+      : <input id={id} name={name} type={type} required={required} autocomplete={autocomplete} aria-describedby={describedby} placeholder={placeholder} />}
+  <span class="field-error" id={errId}></span>
+</div>

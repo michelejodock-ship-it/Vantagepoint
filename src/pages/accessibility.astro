@@ -1,0 +1,48 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+---
+<Base
+  title="Accessibility Statement | Vantage Point"
+  description="Vantage Point's commitment to an accessible website that meets WCAG 2.1 Level AA, and how to tell us about a barrier."
+>
+  <section class="page-hero vp-on-brand">
+    <div class="wrap">
+      <p class="vp-eyebrow">Accessibility</p>
+      <h1>Accessibility statement</h1>
+      <p class="lead">Everyone should be able to use this website, including people who use screen readers, keyboards, magnification or captions.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>Our standard</h2>
+      <p>This website is built to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at Level AA. That includes:</p>
+      <ul>
+        <li>Text and controls with enough color contrast, and nothing that relies on color alone</li>
+        <li>Full keyboard access, a visible focus outline and a “Skip to main content” link</li>
+        <li>Descriptive text for every meaningful image</li>
+        <li>Form fields with labels, clear error messages and spoken confirmation when a form is sent</li>
+        <li>Pages that work when zoomed to 200% or viewed on a narrow phone screen</li>
+        <li>Respect for your device’s “reduce motion” setting</li>
+      </ul>
+
+      <h2>How we check</h2>
+      <p>We test each page with automated accessibility checks and by hand with a keyboard. Automated tests cannot find every barrier, so we also welcome feedback from the people who use the site.</p>
+
+      <h2>Tell us about a barrier</h2>
+      <p>If any part of this website is hard to use, please tell us. We will reply within two business days and can give you the information another way.</p>
+      <ul>
+        <li>Call <a href={contact.phoneHref}>{contact.phone}</a>, {contact.hours}</li>
+        <li>Email <a href={`mailto:${contact.email}?subject=Website%20accessibility`}>{contact.email}</a></li>
+        <li>Use our <a href="contact.html">contact form</a></li>
+      </ul>
+      <p>Our staff offer services in English, Spanish and American Sign Language (ASL).</p>
+
+      <h2>Content from other sites</h2>
+      <p>Some reports we link to are PDF files and tax forms prepared by others. If one of them is hard to read, contact us and we will send the information in another format.</p>
+
+      <p class="muted small">Last reviewed December 11, 2026.</p>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import { contact } from '../data/site';
+---
+<Base
+  title="Privacy | Vantage Point"
+  description="What Vantage Point collects through this website's forms, how it is used, and how to ask us to delete it."
+>
+  <section class="page-hero vp-on-brand">
+    <div class="wrap">
+      <p class="vp-eyebrow">Privacy</p>
+      <h1>How we handle what you send us</h1>
+      <p class="lead">We collect only what we need to reply to you.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap prose">
+      <h2>What we collect</h2>
+      <p>When you fill in a form on this website, we receive what you type: usually your name, phone number, email address and message. We do not ask about disabilities, medical details or Social Security numbers on the website. Please do not include them.</p>
+
+      <h2>How it reaches us</h2>
+      <p>Forms are delivered to our inbox, {contact.email}, by a form service called Web3Forms. Web3Forms delivers the message to us by email. Its own privacy policy covers how it handles messages in transit.</p>
+
+      <h2>How we use it</h2>
+      <p>We use what you send only to reply to you and to provide the services you ask about. We do not sell or share it for marketing.</p>
+
+      <h2>Cookies and tracking</h2>
+      <p>This website does not use advertising or tracking cookies. The page fonts are loaded from Google Fonts, which receives your device’s IP address when a page loads.</p>
+
+      <h2>Your choices</h2>
+      <p>To see, correct or delete what you have sent us, call <a href={contact.phoneHref}>{contact.phone}</a> or email <a href={`mailto:${contact.email}?subject=Privacy%20request`}>{contact.email}</a>.</p>
+
+      <p class="muted small">Last updated December 11, 2026.</p>
+    </div>
+  </section>
+</Base>

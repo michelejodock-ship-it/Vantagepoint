@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Todo from '../components/Todo.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Field from '../components/Field.astro';
 import Stats from '../components/Stats.astro';
 import { contact } from '../data/site';
 
@@ -22,8 +23,8 @@ const services = [
       <h1>Refer a client to Vantage Point</h1>
       <p class="lead">Approved DOR vendor, authorized statewide in California, including remote services. Clients are assigned within 30 days of referral.</p>
       <div class="vp-btn-row">
-        <a class="vp-btn vp-btn--primary" href={`mailto:${contact.email}?subject=DOR%20referral`}>Email a referral</a>
-        <a class="vp-btn vp-btn--secondary" href="#forms">Download forms</a>
+        <a class="vp-btn vp-btn--primary" href="#refer">Send a referral</a>
+        <a class="vp-btn vp-btn--secondary" href={contact.phoneHref}>Call {contact.phone}</a>
       </div>
     </div>
   </section>
@@ -37,7 +38,7 @@ const services = [
         </div>
         <ol class="prose">
           <li>Complete the DR 215 authorization and DR 260 referral.</li>
-          <li>Email both, with the client’s IPE if available, to <a href={`mailto:${contact.email}?subject=DOR%20referral`}>{contact.email}</a> with “DOR referral” in the subject line.</li>
+          <li>Send us the referral using the <a href="#refer">referral form</a> below. We reply with a secure way to send the DR 215, DR 260 and the client’s IPE.</li>
           <li>We confirm receipt and assign a job developer within 30 days.</li>
           <li>You receive progress reports at each service milestone.</li>
         </ol>
@@ -68,24 +69,34 @@ const services = [
     </div>
   </section>
 
-  <section class="section section--tint">
+  <section class="section section--tint" id="refer">
+    <div class="wrap split split--top">
+      <div class="prose">
+        <p class="vp-eyebrow">Refer a client</p>
+        <h2>Send a referral</h2>
+        <p>Tell us who you are and give a first name and last initial for the client. We confirm receipt and assign a job developer within 30 days.</p>
+        <p><strong>Please do not include</strong> Social Security numbers, case numbers, dates of birth or medical details here. We will reply with a secure way to send the referral packet.</p>
+      </div>
+      <ContactForm subject="For DOR Staff: client referral" label="DOR client referral" submit="Send referral" id="referral-form">
+        <div class="field-row">
+          <Field id="r-name" name="name" label="Your name" required autocomplete="name" />
+          <Field id="r-office" name="dor_office" label="DOR office or district" required />
+        </div>
+        <div class="field-row">
+          <Field id="r-email" name="email" label="Your work email" type="email" required autocomplete="email" />
+          <Field id="r-phone" name="phone" label="Phone" type="tel" autocomplete="tel" />
+        </div>
+        <Field id="r-client" name="client" label="Client first name and last initial" required />
+        <Field id="r-lang" name="language" label="Client’s preferred language" type="select" required options={['English', 'Spanish', 'American Sign Language (ASL)', 'Other']} />
+        <Field id="r-msg" name="message" label="Anything we should know" type="textarea" hint="For example: job goals, urgency, or remote services preferred." />
+      </ContactForm>
+    </div>
+  </section>
+
+  <section class="section">
     <div class="wrap">
       <Stats eyebrow="Outcomes for referred clients" />
     </div>
   </section>
 
-  <section class="section" id="forms">
-    <div class="wrap">
-      <div class="vp-section-header">
-        <p class="vp-eyebrow">Downloads</p>
-        <h2>Forms and documents</h2>
-      </div>
-      <ul class="grid grid--3" style="list-style:none;padding:0;margin:0">
-        <li class="vp-card"><div class="vp-card__body"><h3>Referral checklist</h3><p>What to send with a referral.</p><span class="vp-card__link">PDF coming soon</span></div></li>
-        <li class="vp-card"><div class="vp-card__body"><h3>Program overview</h3><p>Services, staffing and outcomes on one page.</p><span class="vp-card__link">PDF coming soon</span></div></li>
-        <li class="vp-card"><div class="vp-card__body"><h3>Referral forms</h3><p>DR 215 and DR 260, from the DOR forms library.</p><span class="vp-card__link">PDF coming soon</span></div></li>
-      </ul>
-      <p class="small muted" style="margin-top: var(--space-6)">Accreditation: <Todo id="P5">list CARF or other accreditation here if held</Todo></p>
-    </div>
-  </section>
 </Base>

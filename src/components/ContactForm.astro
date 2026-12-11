@@ -1,0 +1,26 @@
+---
+// Every form on the site posts to Web3Forms, which emails the submission to
+// contact@usevantagepoint.com. The access key is public by design: it can only
+// send to that inbox. Restrict it to the live domain in the Web3Forms dashboard.
+import { forms } from '../data/site';
+
+interface Props {
+  subject: string; // shows in the inbox, so staff can tell forms apart
+  label: string; // accessible name of the form
+  submit: string; // button text
+  id?: string;
+}
+const { subject, label, submit, id } = Astro.props;
+const statusId = `${id ?? 'form'}-status`;
+---
+<form class="form-card" action={forms.endpoint} method="POST" aria-label={label} data-w3f id={id}>
+  <input type="hidden" name="access_key" value={forms.accessKey} />
+  <input type="hidden" name="subject" value={`Website: ${subject}`} />
+  <input type="hidden" name="from_name" value="Vantage Point website" />
+  <input type="hidden" name="form" value={subject} />
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <p class="form-note">Fields marked <span aria-hidden="true">*</span><span class="sr-only">with an asterisk</span> are required.</p>
+  <slot />
+  <button class="vp-btn vp-btn--primary" type="submit">{submit}</button>
+  <div class="form-status" id={statusId} role="status" aria-live="polite" tabindex="-1"></div>
+</form>

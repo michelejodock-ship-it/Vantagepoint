@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Employers from '../components/Employers.astro';
 import Quote from '../components/Quote.astro';
-import DemoFormNote from '../components/DemoFormNote.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Field from '../components/Field.astro';
 import { contact } from '../data/site';
 ---
 <Base
@@ -108,17 +109,18 @@ import { contact } from '../data/site';
       <div class="prose">
         <p class="vp-eyebrow">Get in touch</p>
         <h2>Tell us about your roles</h2>
-        <p>Four fields. We reply within two business days.</p>
+        <p>A few quick questions. We reply within two business days.</p>
         <p>Prefer email? <a href={`mailto:${contact.email}`}>{contact.email}</a> or call <a href={contact.phoneHref}>{contact.phone}</a>.</p>
       </div>
-      <form class="form-card" data-demo-form aria-label="Employer inquiry">
-        <div class="field"><label for="e-name">Your name</label><input id="e-name" autocomplete="name" required /></div>
-        <div class="field"><label for="e-co">Company</label><input id="e-co" autocomplete="organization" required /></div>
-        <div class="field"><label for="e-email">Work email or phone</label><input id="e-email" autocomplete="email" required /></div>
-        <div class="field"><label for="e-roles">Roles you are hiring for</label><textarea id="e-roles" placeholder="For example: two stock associates, Oceanside, 25 hours a week"></textarea></div>
-        <button class="vp-btn vp-btn--primary" type="submit">Send</button>
-        <DemoFormNote />
-      </form>
+      <ContactForm subject="For Employers: hiring inquiry" label="Employer inquiry" submit="Send" id="employer-form">
+        <Field id="e-name" name="name" label="Your name" required autocomplete="name" />
+        <Field id="e-co" name="company" label="Company" required autocomplete="organization" />
+        <div class="field-row">
+          <Field id="e-email" name="email" label="Work email" type="email" required autocomplete="email" />
+          <Field id="e-phone" name="phone" label="Phone" type="tel" autocomplete="tel" />
+        </div>
+        <Field id="e-roles" name="message" label="Roles you are hiring for" type="textarea" required hint="For example: two stock associates, Oceanside, 25 hours a week." />
+      </ContactForm>
     </div>
   </section>
 </Base>

@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import DemoFormNote from '../components/DemoFormNote.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Field from '../components/Field.astro';
 import { contact } from '../data/site';
 
 const faqs = [
@@ -107,30 +108,28 @@ const faqs = [
         <p>Fill in this short form and we will call you. If you don't have a DOR case yet, we will help you get set up. You can also fill it in for someone you support.</p>
         <p>We will not ask about your disability here. We talk about that in person, only as much as you choose.</p>
       </div>
-      <form class="form-card" data-demo-form aria-label="Help me start">
+      <ContactForm subject="Find a Job: help me start" label="Help me start" submit="Request a call" id="start-form">
         <div class="field-row">
-          <div class="field"><label for="s-name">Your name</label><input id="s-name" name="name" autocomplete="name" required /></div>
-          <div class="field"><label for="s-phone">Phone</label><input id="s-phone" name="phone" type="tel" autocomplete="tel" required /></div>
+          <Field id="s-name" name="name" label="Your name" required autocomplete="name" />
+          <Field id="s-phone" name="phone" label="Phone" type="tel" required autocomplete="tel" />
         </div>
-        <div class="field"><label for="s-email">Email <span class="hint">(optional)</span></label><input id="s-email" name="email" type="email" autocomplete="email" /></div>
+        <Field id="s-email" name="email" label="Email" type="email" autocomplete="email" />
         <fieldset class="field">
-          <legend>Do you have a DOR case?</legend>
+          <legend>Do you have a DOR case? <span class="hint">(optional)</span></legend>
           <div class="radio-row">
-            <label><input type="radio" name="dor" value="yes" /> Yes</label>
-            <label><input type="radio" name="dor" value="no" /> No</label>
-            <label><input type="radio" name="dor" value="unsure" /> Not sure</label>
+            <label><input type="radio" name="has_dor_case" value="Yes" /> Yes</label>
+            <label><input type="radio" name="has_dor_case" value="No" /> No</label>
+            <label><input type="radio" name="has_dor_case" value="Not sure" /> Not sure</label>
           </div>
         </fieldset>
         <fieldset class="field">
-          <legend>Who is this for?</legend>
+          <legend>Who is this for? <span class="hint">(optional)</span></legend>
           <div class="radio-row">
-            <label><input type="radio" name="for" value="me" /> Me</label>
-            <label><input type="radio" name="for" value="someone" /> Someone I support</label>
+            <label><input type="radio" name="for_whom" value="Me" /> Me</label>
+            <label><input type="radio" name="for_whom" value="Someone I support" /> Someone I support</label>
           </div>
         </fieldset>
-        <button class="vp-btn vp-btn--primary" type="submit">Request a call</button>
-        <DemoFormNote />
-      </form>
+      </ContactForm>
     </div>
   </section>
 

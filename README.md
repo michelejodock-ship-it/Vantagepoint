@@ -1,8 +1,10 @@
-# Vantage Point website: demo prototype
+# Vantage Point website
 
 A working prototype of the new usevantagepoint.com, built from the November 2026 Website Assessment and brand kit v1. It shows the new structure: four audience doors on the homepage, a new Families page, an employer page built around the business case, a sharper DOR referral page, and contact details on every page.
 
-**This is a demo.** Text highlighted in amber with a tag (T1, P8, …) is still open. Each tag links to `open-items.html`, which lists every remaining gap. Use the "Highlights on/off" button in the top bar to see the page without markers. Forms do not send. Team and board photos and bios come from the current usevantagepoint.com (`src/data/team.ts`); all other photographs are stock images.
+**Forms:** every form posts to [Web3Forms](https://web3forms.com), which emails the submission to contact@usevantagepoint.com. The access key lives in `src/data/site.ts`. It is public by design; restrict it to the live domain in the Web3Forms dashboard. Each submission's subject line names the form it came from.
+
+**Accessibility:** built to WCAG 2.1 AA. Every page passes an automated axe-core check (WCAG 2.0/2.1 A and AA plus best practices) at desktop and 320 px phone width; forms have labels, inline errors and announced results. Re-run a check after content changes.
 
 ## Pages
 
@@ -12,12 +14,13 @@ A working prototype of the new usevantagepoint.com, built from the November 2026
 | `find-a-job.html` | Job seekers | DOR explained, 3 steps with timeline, programs, "help me start" form, FAQ |
 | `for-families.html` | Families, guardians | Six family questions, family quotes, call-back form |
 | `for-employers.html` | Employers | Business case, employer names, quote, incentives, 4-field form |
-| `for-dor-staff.html` | DOR counselors | Referral steps, DOR service terms, district contacts, outcomes, downloads |
+| `for-dor-staff.html` | DOR counselors | Referral steps, DOR service terms, referral form, outcomes |
 | `results.html` | Everyone | Outcomes, sectors, employers, testimonials, reports |
 | `about.html` | Everyone | Story, values, team, board, careers |
-| `donate.html` | Donors | Give, gala, sponsorship |
+| `donate.html` | Donors | Ways to give (no online payments) and an interest form |
 | `contact.html` | Everyone | Contact facts and an "I am a…" form |
-| `open-items.html` | Staff | Every open item, with priority |
+| `accessibility.html` | Everyone | Accessibility statement |
+| `privacy.html` | Everyone | How form data is handled |
 
 ## Working on it
 
@@ -28,7 +31,8 @@ npm run build    # static site in dist/
 ```
 
 - Contact details and headline figures: `src/data/site.ts`
-- Open items list: `src/data/openItems.ts` (mark a gap in a page with `<Todo id="F2">…</Todo>`)
+- Team and board: `src/data/team.ts`
+- Forms: `src/components/ContactForm.astro` and `Field.astro`; sending and validation script in `src/layouts/Base.astro`
 - Brand tokens and components: `src/styles/tokens.css`, `src/styles/bundle.css` (from the brand kit, unchanged); site layout in `src/styles/site.css`
 - Brand guidance: `brand/`
 

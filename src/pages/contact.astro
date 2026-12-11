@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import DemoFormNote from '../components/DemoFormNote.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Field from '../components/Field.astro';
 import { contact } from '../data/site';
 ---
 <Base
@@ -24,26 +25,24 @@ import { contact } from '../data/site';
         <div><dt>Hours</dt><dd>{contact.hours}<br />{contact.appointment}</dd></div>
         <div><dt>DOR referrals</dt><dd><a href="for-dor-staff.html">Referral information for counselors</a></dd></div>
       </dl>
-      <form class="form-card" data-demo-form aria-label="Contact Vantage Point">
+      <ContactForm subject="Contact us" label="Contact Vantage Point" submit="Send message" id="contact-form">
         <fieldset class="field">
-          <legend>I am a…</legend>
+          <legend>I am a… <span class="hint">(optional)</span></legend>
           <div class="radio-row">
-            <label><input type="radio" name="who" value="seeker" /> Job seeker</label>
-            <label><input type="radio" name="who" value="family" /> Family member</label>
-            <label><input type="radio" name="who" value="employer" /> Employer</label>
-            <label><input type="radio" name="who" value="dor" /> DOR counselor</label>
-            <label><input type="radio" name="who" value="other" /> Other</label>
+            <label><input type="radio" name="i_am_a" value="Job seeker" /> Job seeker</label>
+            <label><input type="radio" name="i_am_a" value="Family member" /> Family member</label>
+            <label><input type="radio" name="i_am_a" value="Employer" /> Employer</label>
+            <label><input type="radio" name="i_am_a" value="DOR counselor" /> DOR counselor</label>
+            <label><input type="radio" name="i_am_a" value="Other" /> Other</label>
           </div>
         </fieldset>
         <div class="field-row">
-          <div class="field"><label for="c-name">Name</label><input id="c-name" autocomplete="name" required /></div>
-          <div class="field"><label for="c-phone">Phone</label><input id="c-phone" type="tel" autocomplete="tel" /></div>
+          <Field id="c-name" name="name" label="Name" required autocomplete="name" />
+          <Field id="c-phone" name="phone" label="Phone" type="tel" autocomplete="tel" />
         </div>
-        <div class="field"><label for="c-email">Email</label><input id="c-email" type="email" autocomplete="email" required /></div>
-        <div class="field"><label for="c-msg">Message</label><textarea id="c-msg" required></textarea></div>
-        <button class="vp-btn vp-btn--primary" type="submit">Send message</button>
-        <DemoFormNote />
-      </form>
+        <Field id="c-email" name="email" label="Email" type="email" required autocomplete="email" />
+        <Field id="c-msg" name="message" label="Message" type="textarea" required />
+      </ContactForm>
     </div>
   </section>
 </Base>

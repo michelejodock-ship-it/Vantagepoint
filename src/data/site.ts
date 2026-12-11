@@ -19,6 +19,12 @@ export const stats = [
   { num: '61', unit: '%', label: 'Clients placed in 2025 still in their job after three months' },
 ];
 
+// Web3Forms: every form emails contact@usevantagepoint.com.
+export const forms = {
+  endpoint: 'https://api.web3forms.com/submit',
+  accessKey: '9d143f2d-d80c-4fc5-85a6-8b8a2c0b3f28',
+};
+
 export const employers = ['Vizient', 'SDMTS', 'UC San Diego Health', 'YMCA', 'LEGOLAND California', 'General Atomics', 'Various retailers'];
 
 export const nav = [
