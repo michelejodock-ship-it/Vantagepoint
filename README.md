@@ -4,7 +4,9 @@ A working prototype of the new usevantagepoint.com, built from the November 2026
 
 **Forms:** every form posts to [Web3Forms](https://web3forms.com), which emails the submission to contact@usevantagepoint.com. The access key lives in `src/data/site.ts`. It is public by design; restrict it to the live domain in the Web3Forms dashboard. Each submission's subject line names the form it came from.
 
-**Accessibility:** built to WCAG 2.1 AA. Every page passes an automated axe-core check (WCAG 2.0/2.1 A and AA plus best practices) at desktop and 320 px phone width; forms have labels, inline errors and announced results. Re-run a check after content changes.
+**Accessibility:** built to WCAG 2.1 AA. Every page passes an automated axe-core check (WCAG 2.0/2.1 A and AA plus best practices) at desktop and 320 px phone width; forms have labels, inline errors and announced results. Re-run a check after content changes: `npm run build`, then `node scripts/a11y-check.cjs`.
+
+**Working with Claude Code:** `CLAUDE.md` holds the project memory (facts, decisions, rules). New owner setup is in `HANDOFF.md`. In Claude Code, run `/setup` once, then `/publish` to ship changes.
 
 ## Pages
 
