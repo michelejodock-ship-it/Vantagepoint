@@ -14,7 +14,7 @@ export const contact = {
 // Homepage figures. Each label says what is counted and for which year.
 export const stats = [
   { num: '1,000', unit: '+', label: 'People placed in integrated, competitive jobs since 2020' },
-  { pre: '$', num: '22.22', label: 'Average hourly wage of clients placed in 2025' },
+  { pre: '$', num: '50K', unit: '+', label: 'Average yearly earnings of clients placed in 2025' },
   { num: '9.2', unit: '/10', label: 'Average client rating on the 2025 exit survey' },
   { num: '61', unit: '%', label: 'Clients placed in 2025 still in their job after three months' },
 ];

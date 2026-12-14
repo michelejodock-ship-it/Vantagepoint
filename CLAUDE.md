@@ -21,8 +21,8 @@ The new website for **Vantage Point**, a 501(c)(3) nonprofit in Carlsbad, Califo
 | Email | contact@usevantagepoint.com, used for every purpose. No separate employer or referral addresses. |
 | Hours | Monday to Friday, 9:00 a.m. to 5:00 p.m., visits by appointment |
 | Market | San Diego and Southern California. DOR authorization is statewide in California, plus remote services. |
-| Headline | "1,000+ people with disabilities placed in competitive jobs, at an average of $22.22 an hour." |
-| Stats | 1,000+ placed since 2020 · $22.22 average hourly wage (2025) · 9.2/10 client rating (2025 exit survey) · 61% still in job after three months (2025) |
+| Headline | "1,000+ people with disabilities placed in competitive jobs, earning an average of $50K+ a year." |
+| Stats | 1,000+ placed since 2020 · $50K+ average yearly earnings (2025) · 9.2/10 client rating (2025 exit survey) · 61% still in job after three months (2025) |
 | Cost to client | Free when DOR or the Regional Center pays |
 | No DOR case | Vantage Point serves people with a DOR case and helps others get set up with DOR |
 | Client timeline | 1-hour intake; 2 to 3 one-hour employment preparation sessions; placement takes 2 to 4 months on average with weekly check-ins |
