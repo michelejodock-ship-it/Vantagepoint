@@ -252,3 +252,5 @@ fieldset.field { border: 0; padding: 0; margin: 0 0 var(--space-4); }
 .video-testimonial__transcript { margin-top: var(--space-3); }
 .video-testimonial__transcript summary { cursor: pointer; font-weight: 600; color: var(--brand-navy); min-height: 32px; display: inline-flex; align-items: center; }
 @media (prefers-reduced-motion: reduce) { .video-play { transition: none; } }
+.video-list { display: grid; gap: var(--space-12); max-width: 760px; margin-inline: auto; }
+.video-list:has(> :nth-child(2)) { max-width: none; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }

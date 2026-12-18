@@ -7,7 +7,7 @@ import VideoTestimonial from '../components/VideoTestimonial.astro';
 
 // Video testimonials on YouTube. Each needs checked captions and a signed release.
 const videos = [
-  { id: 'M0mqPs-Sp24', title: 'Video testimonial', cite: 'Vantage Point' },
+  { id: 'M0mqPs-Sp24', title: 'In his words', cite: 'Vantage Point testimonial, 2026' },
 ];
 
 const sectors = [
@@ -62,11 +62,11 @@ const sectors = [
         <p class="vp-eyebrow">In their words</p>
         <h2>Testimonials</h2>
       </div>
-      <div class="grid grid--2">
+      <div class="video-list">
         {videos.map((v) => <VideoTestimonial {...v} />)}
       </div>
       <div class="grid grid--2" style="margin-top: var(--space-12)">
-        <Quote cite="Client, placed in 2025"><p>“They asked what I wanted to do before they asked what I couldn't do.”</p></Quote>
+        <Quote cite="Diana M, placed in 2026" initials="DM"><p>“Knowledgeable, compassionate, encouraging, and understanding. Whenever I called feeling overwhelmed, you helped ground me. Honestly, I don’t know where I’d be right now without the chance to work with you.”</p></Quote>
         <Quote cite="Client, placed in 2024"><p>“My coach came with me the first two weeks. After that I didn't need her, but I knew I could call.”</p></Quote>
       </div>
     </div>
