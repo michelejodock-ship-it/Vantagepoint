@@ -3,6 +3,12 @@ import Base from '../layouts/Base.astro';
 import Stats from '../components/Stats.astro';
 import Quote from '../components/Quote.astro';
 import Employers from '../components/Employers.astro';
+import VideoTestimonial from '../components/VideoTestimonial.astro';
+
+// Video testimonials on YouTube. Each needs checked captions and a signed release.
+const videos = [
+  { id: 'M0mqPs-Sp24', title: 'Video testimonial', cite: 'Vantage Point' },
+];
 
 const sectors = [
   { img: 'happy-office-desk.jpg', alt: 'A woman smiles at her desk beside a keyboard.', w: 934, h: 1400, title: 'Office and administration' },
@@ -57,6 +63,9 @@ const sectors = [
         <h2>Testimonials</h2>
       </div>
       <div class="grid grid--2">
+        {videos.map((v) => <VideoTestimonial {...v} />)}
+      </div>
+      <div class="grid grid--2" style="margin-top: var(--space-12)">
         <Quote cite="Client, placed in 2025"><p>“They asked what I wanted to do before they asked what I couldn't do.”</p></Quote>
         <Quote cite="Client, placed in 2024"><p>“My coach came with me the first two weeks. After that I didn't need her, but I knew I could call.”</p></Quote>
       </div>

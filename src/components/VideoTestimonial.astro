@@ -1,0 +1,27 @@
+---
+// Video testimonial hosted on YouTube. Shows a still image with a play button;
+// the YouTube player (privacy-enhanced, no cookies) loads only when someone
+// presses play. Without JavaScript the link opens the video on YouTube.
+// Every video must have checked captions before it goes on the site.
+interface Props { id: string; title: string; cite: string; transcript?: string }
+const { id, title, cite, transcript } = Astro.props;
+---
+<figure class="video-testimonial">
+  <div class="video-frame">
+    <a class="video-facade" href={`https://www.youtube.com/watch?v=${id}`} data-video-id={id} data-video-title={title}>
+      <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" width="480" height="360" loading="lazy" />
+      <span class="video-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28"><path d="M8 5v14l11-7z" fill="currentColor" /></svg></span>
+      <span class="sr-only">Play video: {title} (opens with captions)</span>
+    </a>
+  </div>
+  <figcaption>
+    <p class="video-testimonial__title">{title}</p>
+    <cite>{cite}</cite>
+    {transcript && (
+      <details class="video-testimonial__transcript">
+        <summary>Read the transcript</summary>
+        <div set:html={transcript} />
+      </details>
+    )}
+  </figcaption>
+</figure>

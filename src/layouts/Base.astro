@@ -119,6 +119,21 @@ const orgLd = {
     </footer>
 
     <script is:inline>
+      // Video testimonials: swap the still image for the YouTube player on click.
+      document.addEventListener('click', function (e) {
+        var a = e.target.closest && e.target.closest('[data-video-id]');
+        if (!a) return;
+        e.preventDefault();
+        var f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + a.getAttribute('data-video-id') + '?autoplay=1&rel=0&cc_load_policy=1';
+        f.title = a.getAttribute('data-video-title');
+        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        f.allowFullscreen = true;
+        a.parentNode.replaceChild(f, a);
+        f.focus();
+      });
+    </script>
+    <script is:inline>
       (function () {
         // Mobile menu: toggle, and close with Escape.
         var nb = document.querySelector('[data-nav-toggle]');
